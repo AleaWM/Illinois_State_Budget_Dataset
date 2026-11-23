@@ -37,12 +37,12 @@ move_to_last <- function(df, n) df[c(setdiff(seq_len(nrow(df)), n), n), ]
 current_year <- 2025 # fiscal year, not calendar year
 past_year=current_year-1
 
-rev_temp <- read_csv(paste0("../../Fiscal Futures IGPA/Fiscal-Future-Topics/data/FY", current_year, " Files/rev_temp.csv")) |>
+rev_temp <- read_csv(paste0("data/FY", current_year, " Files/rev_temp.csv")) |>
   mutate(fund_cat_name = ifelse(fund_cat_name == "General Fund", "General Funds", fund_cat_name),
          fund_cat_name = ifelse(fund_cat_name == "REVOLVING FUNDS", "Revolving Funds", fund_cat_name)
          ) 
 
-exp_temp <- read_csv(paste0("../../Fiscal Futures IGPA/Fiscal-Future-Topics/data/FY", current_year, " Files/exp_temp.csv")) |>
+exp_temp <- read_csv(paste0("data/FY", current_year, " Files/exp_temp.csv")) |>
   mutate(fund_cat_name = ifelse(fund_cat_name == "General Fund", "General Funds", fund_cat_name),
          fund_cat_name = ifelse(fund_cat_name == "REVOLVING FUNDS", "Revolving Funds", fund_cat_name)
          ) 
@@ -172,7 +172,7 @@ table(exp_temp$gomb_cat2)
 
 exp_temp %>% 
    filter(agency != 799) |>
-  filter(fund_cat_name=="General Funds" | ()) |>
+  filter(fund_cat_name=="General Funds") |>
   group_by(fy) %>% 
   summarize(expenditure = sum (expenditure) ) %>% 
   dplyr::filter(fy == 2025)
@@ -616,7 +616,7 @@ Lottery Receipts (rev_type ==33)
 **Non-general Funds distributions**: Subtract refund funds (personal income tax and corporate income tax), local government distributive fund (personal income tax and corporate income tax), sale tax distributions (road fund and distribution to PTF and DPTF)
   
 ```{r}
-transfers_in <- transfer_in_funds <- c("0912", )
+transfers_in <- transfer_in_funds <- c("0912")
   
   
 # state_rev <- rev_temp |> 
